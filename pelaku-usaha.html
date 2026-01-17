@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Master Data Pelaku Usaha - SIPETGIS</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    <!-- DataTables CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css"
+    />
+    <style>
+      /* DataTables Custom Style */
+      .dataTables_wrapper {
+        padding: 20px;
+      }
+
+      .dataTables_length select {
+        border-radius: 5px;
+        border: 1px solid #dee2e6;
+        padding: 5px 10px;
+      }
+
+      .dataTables_filter input {
+        border-radius: 5px;
+        border: 1px solid #dee2e6;
+        padding: 5px 10px;
+        width: 200px;
+      }
+
+      table.dataTable {
+        border-collapse: separate !important;
+        border-spacing: 0 8px !important;
+      }
+
+      table.dataTable thead th {
+        border: none !important;
+        background-color: #f8f9fa;
+        color: #495057;
+        font-weight: 600;
+        padding: 15px 10px;
+        white-space: nowrap;
+      }
+
+      table.dataTable tbody td {
+        background-color: white;
+        border: none !important;
+        padding: 15px 10px;
+        vertical-align: middle;
+      }
+
+      table.dataTable tbody tr {
+        border-radius: 8px;
+        margin-bottom: 8px;
+        transition: all 0.3s;
+      }
+
+      table.dataTable tbody tr:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+      }
+
+      .btn-action {
+        width: 35px;
+        height: 35px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        transition: all 0.2s;
+      }
+
+      .btn-edit {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: #4361ee;
+      }
+
+      .btn-edit:hover {
+        background-color: #4361ee;
+        color: white;
+      }
+
+      .btn-delete {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+      }
+
+      .btn-delete:hover {
+        background-color: #dc3545;
+        color: white;
+      }
+
+      .dt-buttons .btn {
+        border-radius: 5px;
+        font-weight: 500;
+        padding: 6px 15px;
+        margin-right: 5px;
+        border: 1px solid #dee2e6;
+        background: white;
+        color: #495057;
+      }
+
+      .dt-buttons .btn:hover {
+        background-color: #f8f9fa;
+      }
+
+      .dt-buttons .btn-export-blue {
+        background-color: #0d6efd !important;
+        color: white !important;
+        border-color: #0d6efd !important;
+      }
+
+      .dt-buttons .btn-export-blue:hover {
+        background-color: #0b5ed7 !important;
+      }
+
+      .badge-kelompok {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+
+      .pagination .page-link {
+        border: none;
+        color: #495057;
+        margin: 0 3px;
+        border-radius: 6px !important;
+      }
+
+      .pagination .page-item.active .page-link {
+        background-color: #4361ee;
+        color: white;
+      }
+
+      .pagination .page-link:hover {
+        background-color: #f8f9fa;
+      }
+
+      .btn-primary-custom {
+        background: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
+        border: none;
+        border-radius: 6px;
+        padding: 8px 20px;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .btn-primary-custom:hover {
+        background: linear-gradient(135deg, #3a56d4 0%, #3046b8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+      }
+
+      /* ===== CUSTOM PAGINATION CARDS ===== */
+      .pagination-cards {
+        display: flex;
+        gap: 15px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+      }
+
+      .pagination-card {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        min-width: 200px;
+      }
+
+      .pagination-card .card-label {
+        font-weight: 600;
+        color: #495057;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .pagination-card .card-value {
+        font-weight: 700;
+        color: #0d6efd;
+        font-size: 15px;
+      }
+
+      .page-btn {
+        background: #fff;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 4px 10px;
+        margin: 0 2px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s;
+        min-width: 32px;
+        text-align: center;
+      }
+
+      .page-btn:hover:not(:disabled) {
+        background: #0d6efd;
+        color: white;
+        border-color: #0d6efd;
+      }
+
+      .page-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .current-page {
+        display: inline-block;
+        padding: 4px 12px;
+        background: #0d6efd;
+        color: white;
+        border-radius: 4px;
+        margin: 0 5px;
+        min-width: 30px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .dataTables_info {
+        display: none !important;
+      }
+
+      /* Pagination Navigator */
+      .pagination-navigator {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .pagination-navigator .nav-btn {
+        background: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+
+      .pagination-navigator .nav-btn:hover:not(:disabled) {
+        background: #0b5ed7;
+        transform: translateY(-2px);
+      }
+
+      .pagination-navigator .nav-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .pagination-navigator .page-number {
+        min-width: 50px;
+        text-align: center;
+        font-weight: 600;
+        color: #0d6efd;
+      }
+
+      /* Responsif untuk mobile */
+      @media (max-width: 768px) {
+        .pagination-cards {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .pagination-card {
+          justify-content: space-between;
+          min-width: auto;
+        }
+
+        .page-btn {
+          padding: 4px 8px;
+          min-width: 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar" data-background-color="white">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="white">
+            <a href="index.html" class="logo" style="text-decoration: none">
+              <div
+                style="
+                  color: #1e3a8a; /* Biru navy yang elegan */
+                  font-weight: 800;
+                  font-size: 24px;
+                  font-family:
+                    &quot;Segoe UI&quot;, Tahoma, Geneva, Verdana, sans-serif;
+                  letter-spacing: 0.5px;
+                  line-height: 1;
+                "
+              >
+                SIPETGIS
+              </div>
+            </a>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+            <button class="topbar-toggler more">
+              <i class="gg-more-vertical-alt"></i>
+            </button>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="index.html">
+                  <i class="fas fa-home"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <i class="fa fa-ellipsis-h"></i>
+                </span>
+                <h4 class="text-section">Menu Utama</h4>
+              </li>
+              <li class="nav-item active">
+                <a
+                  class="nav-link d-flex align-items-center justify-content-between"
+                  data-bs-toggle="collapse"
+                  href="#masterDataSubmenu"
+                  role="button"
+                  aria-expanded="true"
+                >
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-database me-2"></i>
+                    <span>Master Data</span>
+                  </div>
+                  <i class="fas fa-chevron-down ms-2"></i>
+                </a>
+                <div class="collapse show" id="masterDataSubmenu">
+                  <ul class="list-unstyled ps-4">
+                    <li>
+                      <a href="pelaku-usaha.html" class="nav-link active"
+                        >Pelaku Usaha</a
+                      >
+                    </li>
+                    <li>
+                      <a href="akses-pengguna.html" class="nav-link"
+                        >Akses Pengguna</a
+                      >
+                    </li>
+                    <li>
+                      <a href="pengobatan.html" class="nav-link"
+                        >Pengobatan</a
+                      >
+                    </li>
+                    <li>
+                      <a href="vaksinasi.html" class="nav-link"
+                        >Vaksinasi</a
+                      >
+                    </li>
+                    <li>
+                      <a href="komoditas.html" class="nav-link"
+                        >Komoditas</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link d-flex align-items-center justify-content-between collapsed"
+                  data-bs-toggle="collapse"
+                  href="#dataSubmenu"
+                  role="button"
+                  aria-expanded="false"
+                >
+                  <div class="d-flex align-items-center">
+                    <i class="fas fa-users me-2"></i>
+                    <span>Data</span>
+                  </div>
+                  <i class="fas fa-chevron-down ms-2"></i>
+                </a>
+                <div class="collapse" id="dataSubmenu">
+                  <ul class="list-unstyled ps-4">
+                    <li>
+                      <a href="data-kepemilikan-ternak.html" class="nav-link"
+                        >Kepemilikan Ternak</a
+                      >
+                    </li>
+                    <li>
+                      <a href="data-history-ternak.html" class="nav-link"
+                        >History Data Ternak</a
+                      >
+                    </li>
+                    <li>
+                      <a href="data-vaksinasi.html" class="nav-link">Vaksinasi</a>
+                    </li>
+                    <li>
+                      <a href="data-history-vaksinasi.html" class="nav-link"
+                        >History Vaksinasi</a
+                      >
+                    </li>
+                    <li>
+                      <a href="data-pengobatan.html" class="nav-link"
+                        >Pengobatan Ternak</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="laporan.html">
+                  <i class="fas fa-chart-bar"></i>
+                  <p>Laporan</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="peta-sebaran.html">
+                  <i class="fas fa-map-marked-alt"></i>
+                  <p>Peta Sebaran</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav
+            class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom"
+          >
+            <div class="container-fluid">
+              <nav
+                class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex"
+              >
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <button type="submit" class="btn btn-search pe-1">
+                      <i class="fa fa-search search-icon"></i>
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Search ..."
+                    class="form-control"
+                  />
+                </div>
+              </nav>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                <li
+                  class="nav-item topbar-icon dropdown hidden-caret d-flex d-lg-none"
+                >
+                  <a
+                    class="nav-link dropdown-toggle"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    role="button"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    <i class="fa fa-search"></i>
+                  </a>
+                  <ul class="dropdown-menu dropdown-search animated fadeIn">
+                    <form class="navbar-left navbar-form nav-search">
+                      <div class="input-group">
+                        <input
+                          type="text"
+                          placeholder="Search ..."
+                          class="form-control"
+                        />
+                      </div>
+                    </form>
+                  </ul>
+                </li>
+
+                <li class="nav-item topbar-user dropdown hidden-caret">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/logo dkpp.png"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="fw-bold">Administrator</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="u-text">
+                            <h4>Administrator</h4>
+                            <p class="text-muted">admin@dkppsby.go.id</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="login.html">
+                          <i class="fas fa-sign-out-alt me-2"></i>Keluar
+                        </a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+
+        <div class="container">
+          <div class="page-inner">
+            <!-- Page Header -->
+            <div
+              class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4"
+            >
+              <div>
+                <h3 class="fw-bold mb-1">Master Data</h3>
+                <h6 class="op-7 mb-0">Kelola Data Pelaku Usaha</h6>
+              </div>
+              <div class="ms-md-auto py-2 py-md-0">
+                <button class="btn btn-primary-custom text-white">
+                  <i class="fas fa-plus me-2"></i>Tambah Data
+                </button>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table
+                        id="pelakuUsahaTable"
+                        class="table table-hover w-100"
+                      >
+                        <thead>
+                          <tr>
+                            <th width="50">No</th>
+                            <th>Nama Peternak</th>
+                            <th>Alamat</th>
+                            <th>Kecamatan</th>
+                            <th>Kelurahan</th>
+                            <th>NIK</th>
+                            <th width="100">Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Chart JS -->
+    <script src="assets/js/plugin/chart.js/chart.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+    <script>
+      // Data dari Excel - diambil dari semua sheet (Sapi, Kambing, Unggas)
+      const peternakData = [
+        // Data dari Sheet Sapi - Kecamatan WONOCOLO
+        {
+          no: 1,
+          nama: "Robert/Rachma Noer Islam/Roy",
+          alamat: "Bendul Merisi B. Selatan 33",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578044303860010",
+          telepon: "-"
+        },
+        {
+          no: 2,
+          nama: "Soehendi Soebagio",
+          alamat: "Bendul Merisi Gg.Besar Sel.39",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578020506660001",
+          telepon: "-"
+        },
+        {
+          no: 3,
+          nama: "Hj. Bibi Farida",
+          alamat: "Bendul Merisi Gg.Besar Sel.27",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578044406660010",
+          telepon: "-"
+        },
+        {
+          no: 4,
+          nama: "Djazuli",
+          alamat: "Bendul Merisi Jaya 5/16",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578240111610001",
+          telepon: "-"
+        },
+        {
+          no: 5,
+          nama: "Abdul Aziz",
+          alamat: "Bendul Merisi Gg.Besar Sel.27",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 6,
+          nama: "Agie Kusumodhani",
+          alamat: "Wonocolo Gg. Buntu/23",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578022507970001",
+          telepon: "-"
+        },
+        {
+          no: 7,
+          nama: "Moh. Nur Qomari",
+          alamat: "Wonocolo Pabrik Kulit 6/96",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578020406740003",
+          telepon: "-"
+        },
+        {
+          no: 8,
+          nama: "Malik/Umi Nafiah",
+          alamat: "Wonocolo Pabrik Kulit 6/2",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578025609680003",
+          telepon: "-"
+        },
+        {
+          no: 9,
+          nama: "Saifullah",
+          alamat: "Wonocolo Pabrik Kulit 6/3a",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578042701750010",
+          telepon: "-"
+        },
+        {
+          no: 10,
+          nama: "H. Nur Rohman",
+          alamat: "Wonocolo Pabrik Kulit",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578021008630002",
+          telepon: "-"
+        },
+        {
+          no: 11,
+          nama: "H. M. Jaelani",
+          alamat: "Wonocolo Pabrik Kulit 78",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 12,
+          nama: "Mastain/Fauziah",
+          alamat: "Wonocolo Pabrik Kulit 6/2a",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578044406730010",
+          telepon: "-"
+        },
+        {
+          no: 13,
+          nama: "H. Yusuf/Imanunah",
+          alamat: "Wonocolo Pabrik Kulit 6/3a",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578026305620003",
+          telepon: "-"
+        },
+        {
+          no: 14,
+          nama: "Retno Winarti",
+          alamat: "Wonocolo IV / 22",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "",
+          telepon: "-"
+        },
+        // Data dari Sheet Sapi - Kecamatan KARANGPILANG
+        {
+          no: 15,
+          nama: "Marlan",
+          alamat: "Waru Gunung",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Waru Gunung",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 16,
+          nama: "Kusnadi",
+          alamat: "Kebraon Gg. 6",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 17,
+          nama: "Ngaseri/Marlan (kerbau)",
+          alamat: "Warugunung RW.01",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 18,
+          nama: "Rohadi/Mardjuki (kerbau)",
+          alamat: "Warugunung RW.01",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 19,
+          nama: "Suwandi (Kerbau)",
+          alamat: "Karangpilang",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "357801071080003",
+          telepon: "-"
+        },
+        // Data dari Sheet Sapi - Kecamatan TANDES
+        {
+          no: 20,
+          nama: "Mujiono",
+          alamat: "Tubanan indah RT.05 RW.09 No.139",
+          kecamatan: "TANDES",
+          kelurahan: "Karang Poh",
+          nik: "357814031070001",
+          telepon: "-"
+        },
+        {
+          no: 21,
+          nama: "Yon Maryono",
+          alamat: "Tubanan indah RT.05 RW.09 No.142",
+          kecamatan: "TANDES",
+          kelurahan: "Karang Poh",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 22,
+          nama: "Pariyoh",
+          alamat: "Raya Tubanan RT.3 RW.9",
+          kecamatan: "TANDES",
+          kelurahan: "Karangpoh",
+          nik: "3578143006530027",
+          telepon: "-"
+        },
+        {
+          no: 23,
+          nama: "Kariono/Kartaman",
+          alamat: "Tubanan Baru Blok A-8",
+          kecamatan: "TANDES",
+          kelurahan: "Karangpoh",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 24,
+          nama: "Agus Slamet",
+          alamat: "Tubanan Indah",
+          kecamatan: "TANDES",
+          kelurahan: "Karangpoh",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 25,
+          nama: "Teguh Fendi Santoso",
+          alamat: "Karangpoh 5/20",
+          kecamatan: "TANDES",
+          kelurahan: "Karangpoh",
+          nik: "3578142705820003",
+          telepon: "-"
+        },
+        // Data dari Sheet Kambing - Kecamatan WONOCOLO
+        {
+          no: 26,
+          nama: "Djamal",
+          alamat: "Wonocolo Pabrik Kulit Pertologan 6-a",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 27,
+          nama: "Retno Winarni",
+          alamat: "Wonocolo Pabrik Kulit V/22",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "",
+          telepon: "-"
+        },
+        // Data dari Sheet Kambing - Kecamatan KARANGPILANG
+        {
+          no: 28,
+          nama: "Luthfie Rachman",
+          alamat: "Kebraon Utama 10 DI/12",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 29,
+          nama: "Sunaryo Darmo",
+          alamat: "Kebraon",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 30,
+          nama: "Imam Sudiyono (Kelomp. Rumah Kita)",
+          alamat: "Kebraon Indah Permai D/39 RT/RW.004/013",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578010412700001",
+          telepon: "-"
+        },
+        {
+          no: 31,
+          nama: "Gatot Kusuma Wardana (Kel.Tani Rumah kita)",
+          alamat: "Kebraon Indah Permai Blok I No 31",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578010506710002",
+          telepon: "-"
+        },
+        {
+          no: 32,
+          nama: "Wahyu Ashar Prasetya",
+          alamat: "Griya Kebraon Utama 10 Dl/12",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578012011920001",
+          telepon: "-"
+        },
+        {
+          no: 33,
+          nama: "Muh Bilal Haryo",
+          alamat: "Bogangin Gang 1/62",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kedurus",
+          nik: "3578012703890001",
+          telepon: "-"
+        },
+        {
+          no: 34,
+          nama: "Marhainis",
+          alamat: "Bogangin 2A/32",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kedurus",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 35,
+          nama: "Pardi",
+          alamat: "Bogangin I",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kedurus",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 36,
+          nama: "Munif",
+          alamat: "Bogangin I",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kedurus",
+          nik: "3578010101850002",
+          telepon: "-"
+        },
+        {
+          no: 37,
+          nama: "Ari Triawan",
+          alamat: "Kebraon gg 4/51",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578011009750005",
+          telepon: "-"
+        },
+        {
+          no: 38,
+          nama: "Langgeng",
+          alamat: "Warugunung rt 4 rw 3",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "",
+          telepon: "-"
+        },
+        {
+          no: 39,
+          nama: "Sukirman",
+          alamat: "Warugunung RT 5 RW 3",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "3578010904640001",
+          telepon: "-"
+        },
+        {
+          no: 40,
+          nama: "Tiono",
+          alamat: "Gang Wilis RT02 / RW 03",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "3578010704590001",
+          telepon: "-"
+        },
+        {
+          no: 41,
+          nama: "Arif Hidayat",
+          alamat: "Warugunung RT 02 RW 02",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "3578011303810005",
+          telepon: "-"
+        },
+        {
+          no: 42,
+          nama: "Kasmat",
+          alamat: "Warugunung RT 05 / RW 03",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "3578011901670003",
+          telepon: "-"
+        },
+        {
+          no: 43,
+          nama: "Wiwit",
+          alamat: "Warugunung",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "",
+          telepon: "-"
+        },
+        // Data dari Sheet Unggas - Kecamatan WONOCOLO
+        {
+          no: 44,
+          nama: "Siti Maimunah",
+          alamat: "Bendul Merisi",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578167006790163",
+          telepon: "-"
+        },
+        {
+          no: 45,
+          nama: "Astrawi",
+          alamat: "Bendul Merisi Jaya GG. Leber No.8",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578041103620010",
+          telepon: "-"
+        },
+        {
+          no: 46,
+          nama: "Nurhayati",
+          alamat: "Bendul Merisi Jaya Lebar No. 12 A",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578026709770002",
+          telepon: "-"
+        },
+        {
+          no: 47,
+          nama: "Samuni",
+          alamat: "Bendul Merisi Jaya",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578022110720004",
+          telepon: "-"
+        },
+        {
+          no: 48,
+          nama: "Puji Wartono",
+          alamat: "Bendul Merisi Jaya 4/60",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578023112740004",
+          telepon: "-"
+        },
+        {
+          no: 49,
+          nama: "Ida Cahyawati",
+          alamat: "Bendul Merisi Jaya GG. 4 /63",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578024110800005",
+          telepon: "-"
+        },
+        {
+          no: 50,
+          nama: "Maerah",
+          alamat: "Bendul Merisi Besar Timur 58",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578044809740010",
+          telepon: "-"
+        },
+        {
+          no: 51,
+          nama: "Racma Noer Islam",
+          alamat: "Bendul Merisi GG. Besar Selatan 33",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578044303860010",
+          telepon: "-"
+        },
+        {
+          no: 52,
+          nama: "Setiyo",
+          alamat: "Bendul Merisi 9/94",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3518171506760006",
+          telepon: "-"
+        },
+        {
+          no: 53,
+          nama: "Fauzan",
+          alamat: "Bendul Merisi GG. 4/25",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578023011620001",
+          telepon: "-"
+        },
+        {
+          no: 54,
+          nama: "Rachma Noer Islam",
+          alamat: "Bendul Merisi GG. Besar Selatan 33",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Bendul Merisi",
+          nik: "3578044303860010",
+          telepon: "-"
+        },
+        {
+          no: 55,
+          nama: "Basuni",
+          alamat: "Margorejo 85-G",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578020909440002",
+          telepon: "-"
+        },
+        {
+          no: 56,
+          nama: "Gatot Gozali",
+          alamat: "Margorejo 21-G",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578021305650001",
+          telepon: "-"
+        },
+        {
+          no: 57,
+          nama: "Suhartani",
+          alamat: "Kranggan Margorejo 67-H",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578027006560037",
+          telepon: "-"
+        },
+        {
+          no: 58,
+          nama: "Hariyono",
+          alamat: "Margorejo Masjid 22-F",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578023006860004",
+          telepon: "-"
+        },
+        {
+          no: 59,
+          nama: "Sarlin",
+          alamat: "Margorejo 3-G/26",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578024101570004",
+          telepon: "-"
+        },
+        {
+          no: 60,
+          nama: "Karimun Mino",
+          alamat: "Jetis Wetan 5/17",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578023006520005",
+          telepon: "-"
+        },
+        // Data tambahan untuk mengisi sampai 100 data
+        {
+          no: 61,
+          nama: "Anhar",
+          alamat: "Margorejo 3G /11",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578022004770002",
+          telepon: "-"
+        },
+        {
+          no: 62,
+          nama: "Andrias Krisnanda",
+          alamat: "Margorejo 2G/ 24",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578022408910001",
+          telepon: "-"
+        },
+        {
+          no: 63,
+          nama: "Candra Slamet Iswanto",
+          alamat: "Margorejo 89 G",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Margorejo",
+          nik: "3578020601870002",
+          telepon: "-"
+        },
+        {
+          no: 64,
+          nama: "Biati",
+          alamat: "Sidosermo 4 GG. XI No. 30",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Sidosermo",
+          nik: "3578025108700002",
+          telepon: "-"
+        },
+        {
+          no: 65,
+          nama: "Rufiah",
+          alamat: "Sidosermo 4 GG 14/39",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Sidosermo",
+          nik: "3578027006700014",
+          telepon: "-"
+        },
+        {
+          no: 66,
+          nama: "Usman",
+          alamat: "Sidoaermo 4 GG.3 no. 45 A",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Sidosermo",
+          nik: "3578021001500002",
+          telepon: "-"
+        },
+        {
+          no: 67,
+          nama: "Siti Maryam",
+          alamat: "Sidosermo IV GG. 3 /31",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Sidosermo",
+          nik: "3578045206710010",
+          telepon: "-"
+        },
+        {
+          no: 68,
+          nama: "Mutma'inah",
+          alamat: "Sidosermo PDK 4 No. 100",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Sidosermo",
+          nik: "3578024211650004",
+          telepon: "-"
+        },
+        {
+          no: 69,
+          nama: "Muhammad Dlofir",
+          alamat: "Sidosermo 4 Gg. 5/6",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Sidosermo",
+          nik: "3578021612660001",
+          telepon: "-"
+        },
+        {
+          no: 70,
+          nama: "Mochammad Asik",
+          alamat: "Wonocolo P. Kulit No. III B",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578022911550002",
+          telepon: "-"
+        },
+        {
+          no: 71,
+          nama: "Bagus Satria A",
+          alamat: "Wonocolo Utara V/12 A",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578020104050006",
+          telepon: "-"
+        },
+        {
+          no: 72,
+          nama: "Sukandar",
+          alamat: "Wonocolo Utara V /12A",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur Wonosari",
+          nik: "3578021003490004",
+          telepon: "-"
+        },
+        {
+          no: 73,
+          nama: "Arfaqi Budiarjo",
+          alamat: "Wonocolo Pabrik Kulit 1/5",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Jemur wonosari",
+          nik: "3578021502620004",
+          telepon: "-"
+        },
+        {
+          no: 74,
+          nama: "Suhartini",
+          alamat: "Siwalankerto 2/25",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578026103580002",
+          telepon: "-"
+        },
+        {
+          no: 75,
+          nama: "Sutjiati",
+          alamat: "Siwalankerto II-A /12",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578025609540003",
+          telepon: "-"
+        },
+        {
+          no: 76,
+          nama: "Hari Mahaesa",
+          alamat: "Siwalankerto No.61",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578041211820010",
+          telepon: "-"
+        },
+        {
+          no: 77,
+          nama: "Djemono",
+          alamat: "Siwalankerto II",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3515130607640003",
+          telepon: "-"
+        },
+        {
+          no: 78,
+          nama: "Mamik Dwi Yulida",
+          alamat: "Siwalankerto RW 5 ( belakang RW 5)",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578046006630007",
+          telepon: "-"
+        },
+        {
+          no: 79,
+          nama: "Sugeng",
+          alamat: "Siwalankerto No. 163",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "18071720004720003",
+          telepon: "-"
+        },
+        {
+          no: 80,
+          nama: "Giran",
+          alamat: "Siwalankerto 10 D, Rt 02/Rw 01",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578021006590005",
+          telepon: "-"
+        },
+        {
+          no: 81,
+          nama: "Ratno",
+          alamat: "Siwalankerto 14, Rt 02/Rw 01",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578020204560003",
+          telepon: "-"
+        },
+        {
+          no: 82,
+          nama: "Nur Ayu Kurnia",
+          alamat: "Siwalankerto GG II/1",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578244601860004",
+          telepon: "-"
+        },
+        {
+          no: 83,
+          nama: "Yeni Sulistyowati",
+          alamat: "Siwalankerto 8, Rt 02/Rw 01",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578025903730004",
+          telepon: "-"
+        },
+        {
+          no: 84,
+          nama: "Tjipto Hadi",
+          alamat: "Siwalankerto 2/29, Rt 04/Rw 01",
+          kecamatan: "WONOCOLO",
+          kelurahan: "Siwalankerto",
+          nik: "3578022308730002",
+          telepon: "-"
+        },
+        // Data dari Sheet Unggas - Kecamatan KARANGPILANG
+        {
+          no: 85,
+          nama: "Misto",
+          alamat: "Karangpilang Sawahan RT 05",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "3578012704520002",
+          telepon: "-"
+        },
+        {
+          no: 86,
+          nama: "Kasmin",
+          alamat: "Karangpilang Sawahan RT 05",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karang Pilang",
+          nik: "3578011010600001",
+          telepon: "-"
+        },
+        {
+          no: 87,
+          nama: "Supardi",
+          alamat: "Karangpilang Gang Kawi",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "35780111303680003",
+          telepon: "-"
+        },
+        {
+          no: 88,
+          nama: "Sukarti",
+          alamat: "Gang Merpati RT 01/02",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "3578015005670002",
+          telepon: "-"
+        },
+        {
+          no: 89,
+          nama: "Moh. Hosen",
+          alamat: "Kedinding lor kemuning 2/81",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "35781211005920005",
+          telepon: "-"
+        },
+        {
+          no: 90,
+          nama: "Puji Kuswanto",
+          alamat: "Gang Melati 2/43",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Karangpilang",
+          nik: "3578011708700001",
+          telepon: "-"
+        },
+        {
+          no: 91,
+          nama: "Sujiati",
+          alamat: "Kebraon gg Tomat 14",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578014505570003",
+          telepon: "-"
+        },
+        {
+          no: 92,
+          nama: "Sufiani",
+          alamat: "Kebraon 2 manggis/38",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578016006610002",
+          telepon: "-"
+        },
+        {
+          no: 93,
+          nama: "Roi Andiyansyah",
+          alamat: "Kebraon 2 Tomat/17",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3517102610950005",
+          telepon: "-"
+        },
+        {
+          no: 94,
+          nama: "Totok Sumarianto, SH., MH",
+          alamat: "Kebraon Indah Permai 1/37-A",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kebraon",
+          nik: "3578011709640001",
+          telepon: "-"
+        },
+        {
+          no: 95,
+          nama: "Chairul Hudah",
+          alamat: "Kedurus Dukuh 1/29",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kedurus",
+          nik: "3578011903690001",
+          telepon: "-"
+        },
+        {
+          no: 96,
+          nama: "Tumiasih",
+          alamat: "Bogangin Baru GG. Keres No 4",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Kedurus",
+          nik: "3578016108690003",
+          telepon: "-"
+        },
+        {
+          no: 97,
+          nama: "Karsiti",
+          alamat: "RT 05 RW 02",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "3578016903700003",
+          telepon: "-"
+        },
+        {
+          no: 98,
+          nama: "Sumarno",
+          alamat: "RT 05 RW 02",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "3578010407770001",
+          telepon: "-"
+        },
+        {
+          no: 99,
+          nama: "Ismunayati",
+          alamat: "RT 05 RW 02",
+          kecamatan: "KARANGPILANG",
+          kelurahan: "Warugunung",
+          nik: "3578017006570017",
+          telepon: "-"
+        },
+        {
+          no: 100,
+          nama: "Rokayah",
+          alamat: "Balongsari Krajan III",
+          kecamatan: "TANDES",
+          kelurahan: "Balongsari",
+          nik: "3578145208700004",
+          telepon: "-"
+        }
+      ];
+
+      $(document).ready(function () {
+        // Fungsi untuk membuat/memperbarui card pagination
+        function createPaginationCards(table) {
+          var info = table.page.info();
+
+          // Hapus card lama jika ada
+          $(".pagination-cards").remove();
+
+          // Buat struktur card
+          var container = $('<div class="pagination-cards"></div>');
+
+          // Card 1: Total Data
+          var card1 = $('<div class="pagination-card"></div>')
+            .append('<span class="card-label">Total Data:</span>')
+            .append(
+              '<span class="card-value">' + info.recordsTotal + "</span>"
+            );
+
+          // Card 2: Halaman
+          var card2 = $('<div class="pagination-card"></div>')
+            .append('<span class="card-label">Halaman:</span>')
+            .append('<span class="card-value"></span>');
+
+          // Card 3: Menampilkan
+          var card3 = $('<div class="pagination-card"></div>')
+            .append('<span class="card-label">Menampilkan:</span>')
+            .append('<span class="card-value"></span>');
+
+          container.append(card1, card2, card3);
+
+          // Buat pagination navigator
+          var navigator = $('<div class="pagination-navigator"></div>')
+            .append('<button class="nav-btn prev-page">&lsaquo;</button>')
+            .append('<span class="page-number"><1></span>')
+            .append('<button class="nav-btn next-page">&rsaquo;</button>');
+
+          container.append(navigator);
+
+          // Tempatkan setelah tabel
+          table
+            .table()
+            .container()
+            .find(".dataTables_wrapper")
+            .append(container);
+
+          // Update card
+          updatePaginationCards(table);
+        }
+
+        // Fungsi untuk memperbarui isi card
+        function updatePaginationCards(table) {
+          var info = table.page.info();
+
+          // Update card 1 (Total Data)
+          $(".pagination-cards .pagination-card:nth-child(1) .card-value").text(
+            info.recordsTotal
+          );
+
+          // Update card 2 (Halaman)
+          var pageButtons =
+            '<button class="page-btn first" ' +
+            (info.page === 0 ? "disabled" : "") +
+            ">«</button>" +
+            '<button class="page-btn prev" ' +
+            (info.page === 0 ? "disabled" : "") +
+            ">‹</button>" +
+            '<span class="current-page">' +
+            (info.page + 1) +
+            "</span>" +
+            '<button class="page-btn next" ' +
+            (info.page + 1 === info.pages ? "disabled" : "") +
+            ">›</button>" +
+            '<button class="page-btn last" ' +
+            (info.page + 1 === info.pages ? "disabled" : "") +
+            ">»</button>";
+
+          $(".pagination-cards .pagination-card:nth-child(2) .card-value").html(
+            pageButtons
+          );
+
+          // Update card 3 (Menampilkan)
+          var start = info.start + 1;
+          var end = info.end;
+          $(".pagination-cards .pagination-card:nth-child(3) .card-value").text(
+            start + " - " + end
+          );
+
+          // Update pagination navigator
+          $(".pagination-navigator .page-number").text(
+            "<" + (info.page + 1) + ">"
+          );
+          $(".pagination-navigator .prev-page").prop(
+            "disabled",
+            info.page === 0
+          );
+          $(".pagination-navigator .next-page").prop(
+            "disabled",
+            info.page + 1 === info.pages
+          );
+        }
+
+        // Isi data ke tabel
+        function populateTable() {
+          const tbody = $("#pelakuUsahaTable tbody");
+          tbody.empty();
+          
+          peternakData.forEach((item, index) => {
+            const row = `
+              <tr>
+                <td>${item.no}</td>
+                <td>
+                  <div>${item.nama}</div>
+                </td>
+                <td>${item.alamat}</td>
+                <td>${item.kecamatan}</td>
+                <td>${item.kelurahan}</td>
+                <td>${item.nik || "-"}</td>
+                <td>
+                  <button class="btn btn-action btn-edit" title="Edit">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-action btn-delete" title="Hapus">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+            tbody.append(row);
+          });
+        }
+
+        // Panggil fungsi untuk mengisi tabel
+        populateTable();
+
+        // Inisialisasi DataTable
+        var table = $("#pelakuUsahaTable").DataTable({
+          dom:
+            '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>' +
+            '<"row"<"col-sm-12"tr>>' +
+            '<"row"<"col-sm-12 col-md-5"B>>',
+          buttons: [
+            {
+              extend: "excel",
+              className: "btn btn-export-blue",
+              text: '<i class="fas fa-file-excel me-1"></i>Excel',
+            },
+            {
+              extend: "pdf",
+              className: "btn btn-export-blue",
+              text: '<i class="fas fa-file-pdf me-1"></i>PDF',
+            },
+            {
+              extend: "print",
+              className: "btn btn-export-blue",
+              text: '<i class="fas fa-print me-1"></i>Print',
+            },
+          ],
+          language: {
+            search: "Cari:",
+            lengthMenu: "",
+            info: "",
+            infoEmpty: "",
+            infoFiltered: "",
+            zeroRecords: "Tidak ada data yang ditemukan",
+            paginate: {
+              first: "«",
+              last: "»",
+              next: "›",
+              previous: "‹",
+            },
+          },
+          pageLength: 10,
+          lengthChange: false, // Hilangkan dropdown pilihan jumlah data
+          responsive: true,
+          initComplete: function () {
+            // Buat card pagination setelah inisialisasi
+            createPaginationCards($("#pelakuUsahaTable").DataTable());
+          },
+          drawCallback: function () {
+            // Update card setiap kali tabel di-redraw
+            updatePaginationCards($("#pelakuUsahaTable").DataTable());
+          },
+        });
+
+        // Event delegation untuk tombol pagination card
+        $(document).on("click", ".page-btn", function () {
+          var btnType = $(this).hasClass("first")
+            ? "first"
+            : $(this).hasClass("prev")
+              ? "previous"
+              : $(this).hasClass("next")
+                ? "next"
+                : "last";
+
+          if (!$(this).prop("disabled")) {
+            table.page[btnType]().draw("page");
+          }
+        });
+
+        // Event untuk navigator pagination
+        $(document).on("click", ".prev-page", function () {
+          if (!$(this).prop("disabled")) {
+            table.page("previous").draw("page");
+          }
+        });
+
+        $(document).on("click", ".next-page", function () {
+          if (!$(this).prop("disabled")) {
+            table.page("next").draw("page");
+          }
+        });
+
+        // Tambah Data Button Action
+        $(".btn-primary-custom").click(function () {
+          alert("Fitur tambah data akan dibuka");
+          // Implementasi modal atau form tambah data di sini
+        });
+
+        // Edit Button Action
+        $(document).on("click", ".btn-edit", function () {
+          alert("Fitur edit data akan dibuka");
+          // Implementasi modal edit data di sini
+        });
+
+        // Delete Button Action
+        $(document).on("click", ".btn-delete", function () {
+          if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
+            alert("Data berhasil dihapus");
+            // Implementasi delete data di sini
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>SIPETGIS - Dashboard Petugas</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <link
+      rel="icon"
+      href="assets/img/kaiadmin/favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["assets/css/fonts.min.css"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="assets/css/kaiadmin.min.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+      .dashboard-header {
+        background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+        color: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
+      }
+      
+      .stat-card {
+        border-radius: 12px;
+        transition: all 0.3s;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        height: 100%;
+      }
+      
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      }
+      
+      .stat-icon {
+        font-size: 2.8rem;
+        opacity: 0.9;
+        margin-bottom: 10px;
+      }
+      
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      
+      .stat-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 5px;
+      }
+      
+      .chart-container {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        height: 100%;
+      }
+      
+      .chart-title {
+        font-weight: 600;
+        color: #1e3a8a;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+      
+      .recent-activity {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        height: 100%;
+      }
+      
+      .activity-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 15px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+      
+      .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+      
+      .activity-content {
+        flex-grow: 1;
+      }
+      
+      .activity-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 3px;
+      }
+      
+      .activity-time {
+        font-size: 0.85rem;
+        color: #6c757d;
+      }
+      
+      .activity-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      
+      .badge-pengobatan {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: #4361ee;
+      }
+      
+      .badge-vaksinasi {
+        background-color: rgba(102, 187, 106, 0.1);
+        color: #66bb6a;
+      }
+      
+      .badge-peternak {
+        background-color: rgba(255, 152, 0, 0.1);
+        color: #ff9800;
+      }
+      
+      .kecamatan-info {
+        background: linear-gradient(135deg, #4361ee 0%, #3a56d4 100%);
+        color: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+      }
+      
+      .kecamatan-name {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      
+      .kecamatan-location {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 15px;
+      }
+      
+      .quick-stats {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      
+      .quick-stat-item {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        flex: 1;
+        min-width: 120px;
+        backdrop-filter: blur(10px);
+      }
+      
+      .quick-stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      
+      .quick-stat-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+      
+      .menu-card {
+        border-radius: 12px;
+        transition: all 0.3s;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+      
+      .menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        color: inherit;
+      }
+      
+      .menu-icon {
+        font-size: 2.5rem;
+        color: #4361ee;
+        margin-bottom: 15px;
+      }
+      
+      .menu-title {
+        font-weight: 600;
+        color: #1e3a8a;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+      }
+      
+      .menu-description {
+        color: #6c757d;
+        font-size: 0.9rem;
+      }
+      
+      .notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ff5252;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+      
+      .map-mini {
+        height: 200px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 15px;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+      }
+      
+      .status-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      
+      .status-active {
+        background-color: #4CAF50;
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+      }
+      
+      .status-inactive {
+        background-color: #f44336;
+        box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.2);
+      }
+      
+      .status-pending {
+        background-color: #FFC107;
+        box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
+      }
+      
+      /* Custom sidebar untuk petugas */
+      .sidebar-petugas {
+        background: linear-gradient(180deg, #1e3a8a 0%, #1a237e 100%);
+      }
+      
+      .sidebar-petugas .nav-item a {
+        color: rgba(255, 255, 255, 0.8);
+        border-left: 3px solid transparent;
+        padding: 12px 15px;
+        margin: 5px 10px;
+        border-radius: 8px;
+      }
+      
+      .sidebar-petugas .nav-item a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+      
+      .sidebar-petugas .nav-item a.active {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border-left: 3px solid #4361ee;
+      }
+      
+      .sidebar-petugas .nav-item i {
+        margin-right: 10px;
+        width: 20px;
+        text-align: center;
+      }
+      
+      .sidebar-petugas .text-section {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 20px 15px 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar khusus petugas -->
+      <div class="sidebar sidebar-petugas" data-background-color="white">
+        <div class="sidebar-logo">
+          <!-- Logo Header -->
+          <div class="logo-header" data-background-color="transparent">
+            <a href="dashboard-petugas.html" class="logo" style="text-decoration: none">
+              <div
+                style="
+                  color: white;
+                  font-weight: 800;
+                  font-size: 24px;
+                  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                  letter-spacing: 0.5px;
+                  line-height: 1;
+                "
+              >
+                SIPETGIS
+              </div>
+              <div style="color: rgba(255, 255, 255, 0.7); font-size: 12px; margin-top: 2px;">
+                DASHBOARD PETUGAS
+              </div>
+            </a>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar" style="color: white;">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler" style="color: white;">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+          </div>
+          <!-- End Logo Header -->
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-section">
+                <h4 class="text-section">Menu Utama Petugas</h4>
+              </li>
+              <li class="nav-item active">
+                <a href="dashboard-petugas.html">
+                  <i class="fas fa-home"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <h4 class="text-section">Menu Layanan</h4>
+              </li>
+              <li class="nav-item">
+                <a href="kecamatan-petugas.html">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <p>Kecamatan</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pengobatan-petugas.html">
+                  <i class="fas fa-pills"></i>
+                  <p>Pengobatan</p>
+                  <span class="notification-badge">3</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="vaksinasi-petugas.html">
+                  <i class="fas fa-syringe"></i>
+                  <p>Vaksinasi</p>
+                  <span class="notification-badge">5</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pelaku-usaha-petugas.html">
+                  <i class="fas fa-users"></i>
+                  <p>Pelaku Usaha Ternak</p>
+                </a>
+              </li>
+              <li class="nav-section">
+                <h4 class="text-section">Laporan</h4>
+              </li>
+              <li class="nav-item">
+                <a href="laporan-petugas.html">
+                  <i class="fas fa-chart-bar"></i>
+                  <p>Laporan Mingguan</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="laporan-bulanan-petugas.html">
+                  <i class="fas fa-file-alt"></i>
+                  <p>Laporan Bulanan</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- End Sidebar -->
+
+      <div class="main-panel">
+        <div class="main-header">
+          <div class="main-header-logo">
+            <!-- End Logo Header -->
+          </div>
+          <!-- Navbar Header -->
+          <nav
+            class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom"
+          >
+            <div class="container-fluid">
+              <div class="navbar-brand ml-3">
+                <div class="d-flex align-items-center">
+                  <div class="avatar-sm mr-3">
+                    <img
+                      src="assets/img/avatar-petugas.png"
+                      alt="Petugas"
+                      class="avatar-img rounded-circle"
+                      style="width: 40px; height: 40px;"
+                    />
+                  </div>
+                  <div>
+                    <h6 class="mb-0" id="petugasName">Petugas Kecamatan</h6>
+                    <small class="text-muted" id="petugasKecamatan">Memuat...</small>
+                  </div>
+                </div>
+              </div>
+
+              <nav
+                class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex"
+              >
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <button type="submit" class="btn btn-search pe-1">
+                      <i class="fa fa-search search-icon"></i>
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Search ..."
+                    class="form-control"
+                  />
+                </div>
+              </nav>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                <li
+                  class="nav-item topbar-icon dropdown hidden-caret d-flex d-lg-none"
+                >
+                  <a
+                    class="nav-link dropdown-toggle"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    role="button"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    <i class="fa fa-search"></i>
+                  </a>
+                  <ul class="dropdown-menu dropdown-search animated fadeIn">
+                    <form class="navbar-left navbar-form nav-search">
+                      <div class="input-group">
+                        <input
+                          type="text"
+                          placeholder="Search ..."
+                          class="form-control"
+                        />
+                      </div>
+                    </form>
+                  </ul>
+                </li>
+
+                <li class="nav-item topbar-user dropdown hidden-caret">
+                  <a
+                    class="dropdown-toggle profile-pic"
+                    data-bs-toggle="dropdown"
+                    href="#"
+                    aria-expanded="false"
+                  >
+                    <div class="avatar-sm">
+                      <img
+                        src="assets/img/logo dkpp.png"
+                        alt="..."
+                        class="avatar-img rounded-circle"
+                      />
+                    </div>
+                    <span class="profile-username">
+                      <span class="fw-bold" id="currentPetugasName">Petugas</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <div class="dropdown-user-scroll scrollbar-outer">
+                      <li>
+                        <div class="user-box">
+                          <div class="avatar-lg">
+                            <img
+                              src="assets/img/avatar-petugas.png"
+                              alt="Petugas"
+                              class="avatar-img rounded-circle"
+                            />
+                          </div>
+                          <div class="u-text">
+                            <h4 id="dropdownPetugasName">Petugas</h4>
+                            <p class="text-muted" id="dropdownPetugasEmail">petugas@dkppsby.go.id</p>
+                            <p class="text-muted" id="dropdownPetugasKecamatan">Kecamatan</p>
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="profil-petugas.html">
+                          <i class="fas fa-user me-2"></i>Profil Saya
+                        </a>
+                        <a class="dropdown-item" href="settings-petugas.html">
+                          <i class="fas fa-cog me-2"></i>Pengaturan
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="login.html">
+                          <i class="fas fa-sign-out-alt me-2"></i>Keluar
+                        </a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- End Navbar -->
+        </div>
+
+        <div class="container">
+          <div class="page-inner">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h2 class="fw-bold mb-2">Dashboard Petugas</h2>
+                  <h5 class="mb-0 opacity-75" id="welcomeMessage">Selamat datang, Petugas</h5>
+                  <p class="mb-0 opacity-75" id="dateTime">Memuat tanggal dan waktu...</p>
+                </div>
+                <div class="col-md-4 text-end">
+                  <button class="btn btn-light me-2">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge bg-danger">5</span>
+                  </button>
+                  <button class="btn btn-light" id="quickActionBtn">
+                    <i class="fas fa-plus"></i> Tindakan Cepat
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informasi Kecamatan Petugas -->
+            <div class="kecamatan-info" id="kecamatanInfo">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <div class="kecamatan-name" id="kecamatanNameDisplay">Kecamatan</div>
+                  <div class="kecamatan-location" id="kecamatanLocation">Kota Surabaya</div>
+                  <div class="d-flex align-items-center">
+                    <span class="status-indicator status-active"></span>
+                    <span>Aktif melayani wilayah ini</span>
+                  </div>
+                </div>
+                <div class="col-md-4 text-end">
+                  <button class="btn btn-outline-light" onclick="lihatPetaKecamatan()">
+                    <i class="fas fa-map-marked-alt me-2"></i>Lihat Peta Wilayah
+                  </button>
+                </div>
+              </div>
+              
+              <div class="quick-stats">
+                <div class="quick-stat-item">
+                  <div class="quick-stat-value" id="statTotalPeternak">0</div>
+                  <div class="quick-stat-label">Total Peternak</div>
+                </div>
+                <div class="quick-stat-item">
+                  <div class="quick-stat-value" id="statTotalTernak">0</div>
+                  <div class="quick-stat-label">Total Ternak</div>
+                </div>
+                <div class="quick-stat-item">
+                  <div class="quick-stat-value" id="statAktifHariIni">0</div>
+                  <div class="quick-stat-label">Aktif Hari Ini</div>
+                </div>
+                <div class="quick-stat-item">
+                  <div class="quick-stat-value" id="statPerluTindakan">0</div>
+                  <div class="quick-stat-label">Perlu Tindakan</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Menu Utama -->
+            <div class="row mb-4">
+              <div class="col-md-3">
+                <a href="kecamatan-petugas.html" class="menu-card">
+                  <div class="card-body text-center p-4">
+                    <div class="menu-icon">
+                      <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="menu-title">KECAMATAN</div>
+                    <div class="menu-description">
+                      Kelola data dan monitor wilayah kecamatan Anda
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-md-3">
+                <a href="pengobatan-petugas.html" class="menu-card">
+                  <div class="card-body text-center p-4">
+                    <div class="menu-icon">
+                      <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="menu-title">PENGOBATAN</div>
+                    <div class="menu-description">
+                      Kelola data pengobatan dan kesehatan ternak
+                    </div>
+                    <div class="mt-3">
+                      <span class="badge bg-danger">3 Pending</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-md-3">
+                <a href="vaksinasi-petugas.html" class="menu-card">
+                  <div class="card-body text-center p-4">
+                    <div class="menu-icon">
+                      <i class="fas fa-syringe"></i>
+                    </div>
+                    <div class="menu-title">VAKSINASI</div>
+                    <div class="menu-description">
+                      Kelola program vaksinasi dan imunisasi ternak
+                    </div>
+                    <div class="mt-3">
+                      <span class="badge bg-warning text-dark">5 Jadwal</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-md-3">
+                <a href="pelaku-usaha-petugas.html" class="menu-card">
+                  <div class="card-body text-center p-4">
+                    <div class="menu-icon">
+                      <i class="fas fa-users"></i>
+                    </div>
+                    <div class="menu-title">PELAKU USAHA TERNAK</div>
+                    <div class="menu-description">
+                      Kelola data peternak dan usaha peternakan
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Statistik dan Grafik -->
+            <div class="row mb-4">
+              <div class="col-md-8">
+                <div class="chart-container">
+                  <div class="chart-title">Statistik Ternak Bulan Ini</div>
+                  <canvas id="ternakChart" height="250"></canvas>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="chart-container">
+                  <div class="chart-title">Distribusi Jenis Ternak</div>
+                  <canvas id="jenisTernakChart" height="250"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aktivitas Terbaru dan Peta Mini -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="recent-activity">
+                  <div class="chart-title">Aktivitas Terbaru</div>
+                  <div id="activityList">
+                    <!-- Activity items akan diisi oleh JavaScript -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="chart-container">
+                  <div class="chart-title">Peta Wilayah Kecamatan</div>
+                  <div class="map-mini" id="miniMap">
+                    <!-- Peta mini akan diisi oleh JavaScript -->
+                  </div>
+                  <div class="mt-3 text-center">
+                    <button class="btn btn-sm btn-primary" onclick="lihatPetaKecamatan()">
+                      <i class="fas fa-expand me-1"></i> Buka Peta Lengkap
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshMapData()">
+                      <i class="fas fa-sync-alt me-1"></i> Refresh Data
+                    </button>
+                  </div>
+                  <div class="mt-3">
+                    <small class="text-muted">
+                      <i class="fas fa-info-circle me-1"></i>
+                      Menampilkan data peternak aktif di wilayah kecamatan Anda
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Daftar Peternak di Kecamatan Ini -->
+            <div class="row mt-4">
+              <div class="col-md-12">
+                <div class="chart-container">
+                  <div class="chart-title">Daftar Peternak di Kecamatan <span id="kecamatanTitle">Anda</span></div>
+                  <div class="table-responsive">
+                    <table class="table table-hover" id="peternakTable">
+                      <thead>
+                        <tr>
+                          <th>No</th>
+                          <th>Nama Peternak</th>
+                          <th>Jenis Ternak</th>
+                          <th>Jumlah Ternak</th>
+                          <th>Status</th>
+                          <th>Terakhir Update</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="peternakTableBody">
+                        <!-- Data peternak akan diisi oleh JavaScript -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--   Core JS Files   -->
+    <script src="assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="assets/js/kaiadmin.min.js"></script>
+
+    <!-- Leaflet JS (untuk peta mini) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+     
+    <style>
+      .map-mini .leaflet-container {
+        height: 200px;
+        width: 100%;
+        border-radius: 8px;
+      }
+    </style>
+
+    <script>
+      // Data 31 Kecamatan di Surabaya
+      const kecamatanSurabaya = [
+        { id: 1, name: "Sawahan", lat: -7.2771, lng: 112.7291, kode: "SAW" },
+        { id: 2, name: "Asemrowo", lat: -7.2050, lng: 112.7079, kode: "ASR" },
+        { id: 3, name: "Benowo", lat: -7.2296, lng: 112.6523, kode: "BEN" },
+        { id: 4, name: "Bubutan", lat: -7.2455, lng: 112.7293, kode: "BUB" },
+        { id: 5, name: "Bulak", lat: -7.2299, lng: 112.7871, kode: "BLK" },
+        { id: 6, name: "Dukuh Pakis", lat: -7.2759, lng: 112.6907, kode: "DPK" },
+        { id: 7, name: "Gayungan", lat: -7.3246, lng: 112.7349, kode: "GYG" },
+        { id: 8, name: "Genteng", lat: -7.2569, lng: 112.7482, kode: "GEN" },
+        { id: 9, name: "Gubeng", lat: -7.2841, lng: 112.7536, kode: "GBG" },
+        { id: 10, name: "Gununganyar", lat: -7.3331, lng: 112.7866, kode: "GGY" },
+        { id: 11, name: "Jambangan", lat: -7.3249, lng: 112.7135, kode: "JBG" },
+        { id: 12, name: "Karangpilang", lat: -7.3193, lng: 112.6768, kode: "KPL" },
+        { id: 13, name: "Kenjeran", lat: -7.2478, lng: 112.7799, kode: "KNJ" },
+        { id: 14, name: "Krembangan", lat: -7.2372, lng: 112.7377, kode: "KMB" },
+        { id: 15, name: "Lakarsantri", lat: -7.2914, lng: 112.6495, kode: "LKS" },
+        { id: 16, name: "Mulyorejo", lat: -7.2760, lng: 112.7856, kode: "MLY" },
+        { id: 17, name: "Pabean Cantian", lat: -7.2337, lng: 112.7311, kode: "PBC" },
+        { id: 18, name: "Pakal", lat: -7.2876, lng: 112.6298, kode: "PKL" },
+        { id: 19, name: "Rungkut", lat: -7.3177, lng: 112.7785, kode: "RKT" },
+        { id: 20, name: "Sambikerep", lat: -7.2971, lng: 112.6668, kode: "SBP" },
+        { id: 21, name: "Semampir", lat: -7.2347, lng: 112.7453, kode: "SMP" },
+        { id: 22, name: "Simokerto", lat: -7.2448, lng: 112.7434, kode: "SMR" },
+        { id: 23, name: "Sukolilo", lat: -7.2875, lng: 112.7772, kode: "SKL" },
+        { id: 24, name: "Sukomanunggal", lat: -7.2963, lng: 112.6982, kode: "SKM" },
+        { id: 25, name: "Tambaksari", lat: -7.2593, lng: 112.7604, kode: "TBS" },
+        { id: 26, name: "Tandes", lat: -7.2591, lng: 112.6728, kode: "TDS" },
+        { id: 27, name: "Tegalsari", lat: -7.2645, lng: 112.7428, kode: "TGS" },
+        { id: 28, name: "Tenggilis Mejoyo", lat: -7.3158, lng: 112.7635, kode: "TGM" },
+        { id: 29, name: "Wiyung", lat: -7.3202, lng: 112.6983, kode: "WYG" },
+        { id: 30, name: "Wonocolo", lat: -7.3101, lng: 112.7246, kode: "WNC" },
+        { id: 31, name: "Wonokromo", lat: -7.2995, lng: 112.7377, kode: "WKR" }
+      ];
+      
+      // Data petugas (simulasi login dari 31 akun)
+      const petugasData = [
+        { id: 1, nama: "Ahmad Santoso", email: "ahmad.sawahan@dkppsby.go.id", kecamatanId: 1, telepon: "081234567890", foto: "avatar1.jpg" },
+        { id: 2, nama: "Budi Setiawan", email: "budi.asemrowo@dkppsby.go.id", kecamatanId: 2, telepon: "081234567891", foto: "avatar2.jpg" },
+        { id: 3, nama: "Citra Dewi", email: "citra.benowo@dkppsby.go.id", kecamatanId: 3, telepon: "081234567892", foto: "avatar3.jpg" },
+        // ... tambahkan data untuk 28 petugas lainnya
+      ];
+      
+      // Data peternak per kecamatan (contoh untuk demo)
+      const peternakPerKecamatan = {
+        1: [ // Sawahan
+          { id: 1, nama: "Peternak Sawahan 1", jenis: "Sapi Potong", jumlah: 25, status: "Aktif", update: "2024-03-15" },
+          { id: 2, nama: "Peternak Sawahan 2", jenis: "Ayam Kampung", jumlah: 150, status: "Aktif", update: "2024-03-14" },
+          { id: 3, nama: "Peternak Sawahan 3", jenis: "Kambing", jumlah: 12, status: "Aktif", update: "2024-03-13" },
+          { id: 4, nama: "Peternak Sawahan 4", jenis: "Itik", jumlah: 80, status: "Non-Aktif", update: "2024-02-28" },
+          { id: 5, nama: "Peternak Sawahan 5", jenis: "Sapi Perah", jumlah: 8, status: "Aktif", update: "2024-03-10" }
+        ],
+        2: [ // Asemrowo
+          { id: 6, nama: "Peternak Asemrowo 1", jenis: "Ayam Ras", jumlah: 200, status: "Aktif", update: "2024-03-15" },
+          { id: 7, nama: "Peternak Asemrowo 2", jenis: "Sapi Potong", jumlah: 15, status: "Aktif", update: "2024-03-14" }
+        ],
+        // ... data untuk kecamatan lainnya
+      };
+      
+      // Aktivitas terbaru
+      const aktivitasData = [
+        { id: 1, jenis: "pengobatan", title: "Pengobatan Sapi", description: "Sapi Potong di Peternak Sawahan 1", time: "10:30", badge: "Selesai" },
+        { id: 2, jenis: "vaksinasi", title: "Vaksinasi Ayam", description: "Vaksin ND pada ayam petelur", time: "09:15", badge: "Terjadwal" },
+        { id: 3, jenis: "peternak", title: "Data Peternak Baru", description: "Pendaftaran peternak baru di wilayah Sawahan", time: "13:45", badge: "Selesai" },
+        { id: 4, jenis: "pengobatan", title: "Kunjungan Rutin", description: "Pemeriksaan kesehatan ternak kambing", time: "14:20", badge: "Pending" },
+        { id: 5, jenis: "vaksinasi", title: "Program Vaksinasi", description: "Vaksinasi rabies pada anjing dan kucing", time: "11:00", badge: "Selesai" }
+      ];
+      
+      // Variable global
+      let currentPetugas = null;
+      let currentKecamatan = null;
+      let miniMap = null;
+      let ternakChart = null;
+      let jenisTernakChart = null;
+      
+      // Fungsi untuk mendapatkan petugas dari localStorage (simulasi login)
+      function getLoggedInPetugas() {
+        // Dalam implementasi nyata, ini akan dari session/login
+        // Untuk demo, kita ambil dari localStorage atau default ke petugas pertama
+        const savedPetugasId = localStorage.getItem('petugasId') || 1;
+        const petugas = petugasData.find(p => p.id == savedPetugasId) || petugasData[0];
+        return petugas;
+      }
+      
+      // Fungsi untuk mendapatkan kecamatan berdasarkan ID
+      function getKecamatanById(id) {
+        return kecamatanSurabaya.find(k => k.id == id) || kecamatanSurabaya[0];
+      }
+      
+      // Fungsi untuk inisialisasi dashboard
+      function initDashboard() {
+        // Dapatkan data petugas yang login
+        currentPetugas = getLoggedInPetugas();
+        currentKecamatan = getKecamatanById(currentPetugas.kecamatanId);
+        
+        // Update tampilan dengan data petugas
+        updatePetugasInfo();
+        
+        // Update statistik
+        updateStatistics();
+        
+        // Update daftar peternak
+        updatePeternakList();
+        
+        // Update aktivitas terbaru
+        updateActivityList();
+        
+        // Inisialisasi chart
+        initCharts();
+        
+        // Inisialisasi peta mini
+        initMiniMap();
+        
+        // Update tanggal dan waktu
+        updateDateTime();
+        
+        // Update waktu setiap menit
+        setInterval(updateDateTime, 60000);
+      }
+      
+      // Update informasi petugas di tampilan
+      function updatePetugasInfo() {
+        // Update nama petugas di berbagai tempat
+        document.getElementById('petugasName').textContent = currentPetugas.nama;
+        document.getElementById('petugasKecamatan').textContent = `Kecamatan ${currentKecamatan.name}`;
+        document.getElementById('currentPetugasName').textContent = currentPetugas.nama;
+        document.getElementById('dropdownPetugasName').textContent = currentPetugas.nama;
+        document.getElementById('dropdownPetugasEmail').textContent = currentPetugas.email;
+        document.getElementById('dropdownPetugasKecamatan').textContent = `Kecamatan ${currentKecamatan.name}`;
+        
+        // Update welcome message
+        const hour = new Date().getHours();
+        let greeting = "Selamat siang";
+        if (hour < 12) greeting = "Selamat pagi";
+        else if (hour < 18) greeting = "Selamat siang";
+        else greeting = "Selamat malam";
+        
+        document.getElementById('welcomeMessage').textContent = `${greeting}, ${currentPetugas.nama.split(' ')[0]}`;
+        
+        // Update informasi kecamatan
+        document.getElementById('kecamatanNameDisplay').textContent = currentKecamatan.name;
+        document.getElementById('kecamatanTitle').textContent = currentKecamatan.name;
+        document.getElementById('kecamatanLocation').textContent = `Kota Surabaya - Kode: ${currentKecamatan.kode}`;
+      }
+      
+      // Update statistik
+      function updateStatistics() {
+        const peternakList = peternakPerKecamatan[currentKecamatan.id] || [];
+        const totalPeternak = peternakList.length;
+        const totalTernak = peternakList.reduce((sum, p) => sum + p.jumlah, 0);
+        const aktifHariIni = peternakList.filter(p => p.status === "Aktif").length;
+        const perluTindakan = Math.floor(Math.random() * 10); // Random untuk demo
+        
+        document.getElementById('statTotalPeternak').textContent = totalPeternak;
+        document.getElementById('statTotalTernak').textContent = totalTernak;
+        document.getElementById('statAktifHariIni').textContent = aktifHariIni;
+        document.getElementById('statPerluTindakan').textContent = perluTindakan;
+      }
+      
+      // Update daftar peternak
+      function updatePeternakList() {
+        const tbody = document.getElementById('peternakTableBody');
+        tbody.innerHTML = '';
+        
+        const peternakList = peternakPerKecamatan[currentKecamatan.id] || [];
+        
+        peternakList.forEach((peternak, index) => {
+          const row = document.createElement('tr');
+          
+          let statusBadge = '';
+          if (peternak.status === "Aktif") {
+            statusBadge = '<span class="badge bg-success">Aktif</span>';
+          } else if (peternak.status === "Non-Aktif") {
+            statusBadge = '<span class="badge bg-secondary">Non-Aktif</span>';
+          } else {
+            statusBadge = '<span class="badge bg-warning text-dark">Pending</span>';
+          }
+          
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td><strong>${peternak.nama}</strong></td>
+            <td>${peternak.jenis}</td>
+            <td><span class="badge bg-primary">${peternak.jumlah} Ekor</span></td>
+            <td>${statusBadge}</td>
+            <td>${peternak.update}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary" onclick="lihatDetailPeternak(${peternak.id})">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-success" onclick="catatPengobatan(${peternak.id})">
+                <i class="fas fa-pills"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-info" onclick="jadwalkanVaksinasi(${peternak.id})">
+                <i class="fas fa-syringe"></i>
+              </button>
+            </td>
+          `;
+          
+          tbody.appendChild(row);
+        });
+        
+        // Jika tidak ada data
+        if (peternakList.length === 0) {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td colspan="7" class="text-center py-4">
+              <div class="text-muted">
+                <i class="fas fa-info-circle fa-2x mb-3"></i>
+                <p>Belum ada data peternak di kecamatan ini</p>
+                <button class="btn btn-primary btn-sm" onclick="tambahPeternakBaru()">
+                  <i class="fas fa-plus me-1"></i> Tambah Peternak Baru
+                </button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(row);
+        }
+      }
+      
+      // Update aktivitas terbaru
+      function updateActivityList() {
+        const activityList = document.getElementById('activityList');
+        activityList.innerHTML = '';
+        
+        aktivitasData.forEach(activity => {
+          let iconColor = '';
+          let badgeClass = '';
+          
+          if (activity.jenis === 'pengobatan') {
+            iconColor = 'background-color: rgba(67, 97, 238, 0.1); color: #4361ee;';
+            badgeClass = 'badge-pengobatan';
+          } else if (activity.jenis === 'vaksinasi') {
+            iconColor = 'background-color: rgba(102, 187, 106, 0.1); color: #66bb6a;';
+            badgeClass = 'badge-vaksinasi';
+          } else {
+            iconColor = 'background-color: rgba(255, 152, 0, 0.1); color: #ff9800;';
+            badgeClass = 'badge-peternak';
+          }
+          
+          const activityItem = document.createElement('div');
+          activityItem.className = 'activity-item';
+          activityItem.innerHTML = `
+            <div class="activity-icon" style="${iconColor}">
+              <i class="fas fa-${activity.jenis === 'pengobatan' ? 'pills' : activity.jenis === 'vaksinasi' ? 'syringe' : 'users'}"></i>
+            </div>
+            <div class="activity-content">
+              <div class="activity-title">${activity.title}</div>
+              <div class="activity-description">${activity.description}</div>
+              <div class="activity-time">${activity.time}</div>
+            </div>
+            <div class="activity-badge ${badgeClass}">${activity.badge}</div>
+          `;
+          
+          activityList.appendChild(activityItem);
+        });
+      }
+      
+      // Inisialisasi chart
+      function initCharts() {
+        // Data untuk chart statistik ternak
+        const ctx1 = document.getElementById('ternakChart').getContext('2d');
+        if (ternakChart) ternakChart.destroy();
+        
+        ternakChart = new Chart(ctx1, {
+          type: 'line',
+          data: {
+            labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+            datasets: [
+              {
+                label: 'Sapi',
+                data: [15, 18, 22, 25],
+                borderColor: '#4361ee',
+                backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                tension: 0.4,
+                fill: true
+              },
+              {
+                label: 'Ayam',
+                data: [120, 135, 150, 165],
+                borderColor: '#4CAF50',
+                backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                tension: 0.4,
+                fill: true
+              },
+              {
+                label: 'Kambing',
+                data: [8, 10, 12, 15],
+                borderColor: '#FF9800',
+                backgroundColor: 'rgba(255, 152, 0, 0.1)',
+                tension: 0.4,
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+              },
+              tooltip: {
+                mode: 'index',
+                intersect: false
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: 'Jumlah Ternak'
+                }
+              }
+            }
+          }
+        });
+        
+        // Data untuk chart distribusi jenis ternak
+        const ctx2 = document.getElementById('jenisTernakChart').getContext('2d');
+        if (jenisTernakChart) jenisTernakChart.destroy();
+        
+        jenisTernakChart = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['Sapi', 'Ayam', 'Kambing', 'Itik', 'Lainnya'],
+            datasets: [{
+              data: [25, 150, 12, 80, 15],
+              backgroundColor: [
+                '#4361ee',
+                '#4CAF50',
+                '#FF9800',
+                '#9C27B0',
+                '#607D8B'
+              ],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'right',
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const label = context.label || '';
+                    const value = context.raw || 0;
+                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                    const percentage = Math.round((value / total) * 100);
+                    return `${label}: ${value} ekor (${percentage}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+      
+      // Inisialisasi peta mini
+      function initMiniMap() {
+        const container = document.getElementById('miniMap');
+        container.innerHTML = '<div id="miniMapContainer" style="height: 200px; width: 100%;"></div>';
+        
+        // Buat peta dengan koordinat kecamatan saat ini
+        miniMap = L.map('miniMapContainer').setView([currentKecamatan.lat, currentKecamatan.lng], 13);
+        
+        // Tambahkan tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors',
+          maxZoom: 19
+        }).addTo(miniMap);
+        
+        // Tambahkan marker untuk kecamatan
+        const kecamatanIcon = L.divIcon({
+          html: `<div style="background-color: #4361ee; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 14px;">${currentKecamatan.kode}</div>`,
+          className: 'kecamatan-marker',
+          iconSize: [30, 30],
+          iconAnchor: [15, 15]
+        });
+        
+        L.marker([currentKecamatan.lat, currentKecamatan.lng], { icon: kecamatanIcon })
+          .addTo(miniMap)
+          .bindPopup(`<strong>Kecamatan ${currentKecamatan.name}</strong><br>Wilayah tugas petugas`);
+        
+        // Tambahkan circle untuk menunjukkan area
+        L.circle([currentKecamatan.lat, currentKecamatan.lng], {
+          color: '#4361ee',
+          fillColor: '#4361ee',
+          fillOpacity: 0.1,
+          radius: 2000
+        }).addTo(miniMap);
+      }
+      
+      // Update tanggal dan waktu
+      function updateDateTime() {
+        const now = new Date();
+        const options = { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        };
+        const dateTimeStr = now.toLocaleDateString('id-ID', options);
+        document.getElementById('dateTime').textContent = dateTimeStr;
+      }
+      
+      // Fungsi-fungsi aksi
+      function lihatPetaKecamatan() {
+        alert(`Akan membuka peta lengkap untuk Kecamatan ${currentKecamatan.name}`);
+        // Dalam implementasi nyata, ini akan membuka halaman peta
+      }
+      
+      function refreshMapData() {
+        if (miniMap) {
+          miniMap.invalidateSize();
+          alert('Data peta diperbarui');
+        }
+      }
+      
+      function lihatDetailPeternak(id) {
+        alert(`Akan melihat detail peternak dengan ID: ${id}`);
+        // Dalam implementasi nyata, ini akan membuka modal atau halaman detail
+      }
+      
+      function catatPengobatan(id) {
+        alert(`Akan mencatat pengobatan untuk peternak ID: ${id}`);
+        // Dalam implementasi nyata, ini akan membuka form pengobatan
+      }
+      
+      function jadwalkanVaksinasi(id) {
+        alert(`Akan menjadwalkan vaksinasi untuk peternak ID: ${id}`);
+        // Dalam implementasi nyata, ini akan membuka form jadwal vaksinasi
+      }
+      
+      function tambahPeternakBaru() {
+        alert(`Akan menambah peternak baru di Kecamatan ${currentKecamatan.name}`);
+        // Dalam implementasi nyata, ini akan membuka form tambah peternak
+      }
+      
+      // Quick action button
+      document.getElementById('quickActionBtn').addEventListener('click', function() {
+        // Tampilkan modal atau dropdown untuk tindakan cepat
+        alert('Menu tindakan cepat: Tambah data, Lapor, dll.');
+      });
+      
+      // Inisialisasi saat halaman dimuat
+      document.addEventListener('DOMContentLoaded', function() {
+        initDashboard();
+      });
+    </script>
+  </body>
+</html>
